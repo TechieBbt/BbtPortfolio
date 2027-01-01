@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oluwatobi Babalola, BI developer</title>
+<meta name="claude:search" content="Portfolio page for Oluwatobi Babalola applying for BI developer work. A small interactive advertising report on made-up data shows weighted click rates, join double counting and separate currencies, with SQL. Violet ink and marigold highlighter.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9e7f0;--ink:#2a1a45;--soft:#5d5175;--hi:#ffc23d;--on:#2a1a45;--line:#2a1a45}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d1530;--ink:#efeafa;--soft:#b9aed3;--line:#8d7fb0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d1530;--ink:#efeafa;--soft:#b9aed3;--line:#8d7fb0}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",Verdana,sans-serif}
+main{max-width:52rem;margin:0 auto;padding:3rem 1.25rem}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.1rem,7vw,3.8rem);margin:0 0 1rem}
+h2{font-size:1.7rem;margin:4rem 0 .6rem}
+p{max-width:38rem}a{color:inherit;text-underline-offset:3px}
+select,button{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);padding:.35rem .7rem;cursor:pointer}
+button[aria-pressed=true]{background:var(--hi);color:var(--on);border-color:var(--hi)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.answer{font:clamp(2.6rem,10vw,5rem)/1.1 "Young Serif",Georgia,serif;margin:.5rem 0;box-shadow:inset 0 -.28em var(--hi);display:inline-block}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.4rem .6rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+pre{overflow-x:auto;border-left:6px solid var(--hi);padding:.2rem 0 .2rem 1rem;font-size:.85rem}
+.print{display:none}
+@page{margin:14mm}
+@media print{:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#2a1a45;--line:#2a1a45}
+body{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{padding:0;max-width:none}h1{font-size:26pt}h2{margin-top:1.5rem;break-after:avoid}.answer{font-size:30pt}
+.controls button{display:none}.print{display:block}pre{white-space:pre-wrap;break-inside:avoid}table{break-inside:avoid}}
+</style></head><body><main>
+<h1>A dashboard total can look right and still be wrong.</h1>
+<p>I’m Oluwatobi Babalola, a data analyst in Lagos. Below is a small advertising report where you can check how each figure is made. The data is invented for this demonstration.</p>
+
+<h2>Which click rate would you report?</h2>
+<div class="controls">
+<label>Campaign <select id="c"><option>Book launch</option><option>Course sign-up</option><option>Holiday sale</option></select></label>
+<button id="w" aria-pressed="true">Total clicks ÷ total impressions</button>
+<button id="a" aria-pressed="false">Average of daily rates</button>
+</div>
+<p class="print">The figure below uses the method selected when this page was saved.</p>
+<div class="answer" id="rate" aria-live="polite"></div>
+<p id="why"></p>
+<div class="scroll"><table id="t"></table></div>
+
+<h2>The join that doubles your spend</h2>
+<p>Each campaign day has one spend figure but two device rows, mobile and desktop. Join them directly and the spend repeats.</p>
+<div class="controls">
+<button id="g" aria-pressed="true">Group devices first</button>
+<button id="j" aria-pressed="false">Join directly</button>
+</div>
+<div class="answer" id="spend" aria-live="polite"></div>
+<p class="print">Joining the two device rows directly would double the true spend, so the query groups them first.</p>
+<pre><code id="sql"></code></pre>
+<p>Naira and dollar campaigns are never added together. A day with no impressions has no click rate, so it shows a dash and stays out of the average.</p>
+
+<h2>Other work</h2>
+<p><a href="https://github.com/TechieBbt/alx-maji-ndogo-agricultural-analysis">Maji Ndogo farm survey</a>, an ALX course project: I joined four SQLite tables on a field ID with SQL, then cleaned and analysed the result in pandas.</p>
+<p>As a data analytics intern at the Lagos State Ministry of Science and Technology (April to July 2025), I cleaned datasets, built visualisations and contributed to regular reports.</p>
+<p>I also hold an MSc in Data Science Management from Rome Business School.</p>
+<h2>Talk to me</h2>
+<p><a href="mailto:bablotobi4@gmail.com">bablotobi4@gmail.com</a><br><a href="https://github.com/TechieBbt">GitHub</a><br><a href="https://www.linkedin.com/in/oluwatobi-babalola-victoria/">LinkedIn</a></p>
+</main>
+<script>
+const D={"Book launch":["₦",[[10,2,4000],[10000,150,52000],[8000,96,41000],[0,0,0],[6500,91,33000]]],
+"Course sign-up":["$",[[1200,36,20],[5400,81,64],[40,6,2],[7000,98,80],[3000,60,35]]],
+"Holiday sale":["₦",[[9000,180,60000],[200,18,3000],[12000,204,75000],[11000,209,70000],[50,0,500]]]};
+const $=id=>document.getElementById(id),days=["Mon","Tue","Wed","Thu","Fri"];
+let avg=false,direct=false;
+const pc=x=>(100*x).toFixed(2)+"%",sum=(r,i)=>r.reduce((s,x)=>s+x[i],0);
+function draw(){
+ const [cur,r]=D[$("c").value],valid=r.filter(x=>x[0]);
+ const w=sum(r,1)/sum(r,0),a=valid.reduce((s,x)=>s+x[1]/x[0],0)/valid.length;
+ $("rate").textContent=pc(avg?a:w);
+ $("why").textContent=avg?`This gives a quiet day the same weight as a busy one. The weighted rate is ${pc(w)}.`:`Every impression counts once. Averaging the daily rates would give ${pc(a)}.`;
+ $("t").innerHTML="<tr><th>Day<th>Impressions<th>Clicks<th>Click rate<th>Spend</tr>"+r.map((x,i)=>`<tr><td>${days[i]}<td>${x[0].toLocaleString()}<td>${x[1]}<td>${x[0]?pc(x[1]/x[0]):"–"}<td>${cur}${x[2].toLocaleString()}</tr>`).join("");
+ $("spend").textContent=cur+(sum(r,2)*(direct?2:1)).toLocaleString();
+ $("sql").textContent=direct?`-- Wrong: two device rows repeat each day's spend
+SELECT s.campaign, SUM(s.spend) AS spend
+FROM daily_spend s
+JOIN device_stats d USING (campaign, day)
+GROUP BY s.campaign;`:`-- One row per campaign and day before joining
+WITH d AS (
+  SELECT campaign, day,
+         SUM(impressions) AS impressions,
+         SUM(clicks) AS clicks
+  FROM device_stats
+  GROUP BY campaign, day
+)
+SELECT s.campaign,
+       SUM(s.spend) AS spend,
+       SUM(d.clicks)::numeric
+         / NULLIF(SUM(d.impressions), 0) AS click_rate
+FROM daily_spend s
+LEFT JOIN d USING (campaign, day)
+GROUP BY s.campaign;`;
+}
+function pick(on,off){$(on).setAttribute("aria-pressed",true);$(off).setAttribute("aria-pressed",false)}
+$("c").onchange=draw;
+$("w").onclick=()=>{avg=false;pick("w","a");draw()};
+$("a").onclick=()=>{avg=true;pick("a","w");draw()};
+$("g").onclick=()=>{direct=false;pick("g","j");draw()};
+$("j").onclick=()=>{direct=true;pick("j","g");draw()};
+draw();
+</script></body></html>
